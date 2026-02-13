@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Scheme Allocation Platform</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Poppins Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b3e5fc 50%, #81d4fa 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        /* Ocean Wave Background (Shared with Login) */
+        .wave-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23ffffff" opacity="0.3"/></svg>');
+            background-size: 50% 100%;
+            animation: wave 15s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            animation: wave 20s linear infinite reverse;
+            opacity: 0.5;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Container Styles */
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 550px;
+            padding: 40px 35px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(2, 136, 209, 0.3);
+        }
+
+        .logo-icon i {
+            font-size: 40px;
+            color: white;
+        }
+
+        h1 {
+            color: #0277bd;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #546e7a;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Form Styles */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #455a64;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 43px;
+            color: #29b6f6;
+            font-size: 16px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #29b6f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(41, 182, 246, 0.1);
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .input-field.error {
+            border-color: #f44336;
+        }
+
+        /* Buttons */
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(2, 136, 209, 0.3);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(2, 136, 209, 0.4);
+        }
+
+        .login-section {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .login-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 30px;
+            background: transparent;
+            color: #0288d1;
+            border: 2px solid #29b6f6;
+            border-radius: 10px;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .login-link:hover {
+            background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+            color: white;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-icon-large {
+            width: 80px;
+            height: 80px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .success-icon-large i {
+            font-size: 40px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wave-container">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="register-container">
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fas fa-hand-holding-heart"></i></div>
+            <h1>Create Your Account</h1>
+            <p class="subtitle">Join Scheme Allocation Platform</p>
+        </div>
+
+        <form id="register-form" novalidate>
+            <div class="input-group">
+                <label>Full Name *</label>
+                <i class="fas fa-user"></i>
+                <input type="text" class="input-field" id="fullname" placeholder="Enter your full name">
+                <div class="error-message" id="fullname-error">Please enter your full name</div>
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number *</label>
+                <i class="fas fa-mobile-alt"></i>
+                <input type="tel" class="input-field" id="mobile" placeholder="Enter mobile number" maxlength="10">
+                <div class="error-message" id="mobile-error">Please enter a valid 10-digit mobile number</div>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address *</label>
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="input-field" id="email" placeholder="Enter your email">
+                <div class="error-message" id="email-error">Please enter a valid email address</div>
+            </div>
+
+            <div class="input-group">
+                <label>Password *</label>
+                <i class="fas fa-lock"></i>
+                <input type="password" class="input-field" id="password" placeholder="Create a strong password">
+                <div class="error-message" id="password-error">Password must be at least 8 characters</div>
+            </div>
+
+            <div class="input-group" style="display:flex; align-items:center; gap:10px; margin: 20px 0;">
+                <input type="checkbox" id="terms">
+                <label for="terms" style="margin:0;">I agree to Terms & Conditions</label>
+            </div>
+
+            <button type="submit" class="register-btn">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+        </form>
+
+        <div class="login-section">
+            <p>Already have an account?</p>
+            <a href="login.html" class="login-link">
+                <i class="fas fa-sign-in-alt"></i> Login Here
+            </a>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="success-modal">
+        <div class="success-content">
+            <div class="success-icon-large"><i class="fas fa-check"></i></div>
+            <h2>Registration Successful!</h2>
+            <p>Redirecting to eligibility setup...</p>
+        </div>
+    </div>
+
+    <!-- Include modular JavaScript files -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/api.js"></script>
+
+    <script>
+        const form = document.getElementById('register-form');
+
+        // Setup real-time validation for each field
+        Validation.setupRealTimeValidation('fullname', [
+            (value) => Validation.rules.minLength(value, 3, 'Full name')
+        ]);
+
+        Validation.setupRealTimeValidation('mobile', [
+            Validation.rules.required,
+            Validation.rules.mobile
+        ]);
+
+        Validation.setupRealTimeValidation('email', [
+            Validation.rules.required,
+            Validation.rules.email
+        ]);
+
+        Validation.setupRealTimeValidation('password', [
+            Validation.rules.required,
+            Validation.rules.password
+        ]);
+
+        // Add password strength indicator
+        const passwordField = document.getElementById('password');
+        const passwordContainer = passwordField.parentElement;
+
+        // Create password strength indicator element
+        const strengthIndicator = document.createElement('div');
+        strengthIndicator.id = 'password-strength';
+        strengthIndicator.className = 'password-strength';
+        passwordContainer.appendChild(strengthIndicator);
+
+        // Show password strength
+        Validation.showPasswordStrength('password', 'password-strength');
+
+        // Form submission
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form values
+            const fullname = document.getElementById('fullname').value;
+            const mobile = document.getElementById('mobile').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Validate all fields
+            const isValid = Validation.validateForm('register-form', {
+                fullname: [(value) => Validation.rules.minLength(value, 3, 'Full name')],
+                mobile: [Validation.rules.required, Validation.rules.mobile],
+                email: [Validation.rules.required, Validation.rules.email],
+                password: [Validation.rules.required, Validation.rules.password]
+            });
+
+            if (isValid) {
+                // Save user data to sessionStorage
+                Storage.setUser({
+                    fullname,
+                    mobile,
+                    email,
+                    registeredAt: new Date().toISOString()
+                });
+
+                Utils.log("User registered:", { fullname, mobile, email });
+
+                // Show success toast
+                UI.toast.success('Registration successful! Redirecting to eligibility setup...');
+
+                // Show success modal
+                document.getElementById('success-modal').classList.add('show');
+
+                setTimeout(() => {
+                    // Redirect to eligibility form
+                    window.location.href = 'page1.html';
+                }, 1500);
+            } else {
+                UI.toast.error('Please fix the errors in the form');
+            }
+        });
+
+        // Clear errors on input (already handled by setupRealTimeValidation)
+        Utils.log('Registration page loaded successfully');
+    </script>
+</body>
+
+</html>

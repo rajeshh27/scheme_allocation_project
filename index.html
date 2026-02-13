@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Scheme Allocation Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Ocean Wave Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b3e5fc 50%, #81d4fa 100%);
+            z-index: -1;
+        }
+
+        .wave-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23ffffff" opacity="0.3"/></svg>');
+            background-size: 50% 100%;
+            animation: wave 15s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            animation: wave 20s linear infinite reverse;
+            opacity: 0.5;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px 35px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(2, 136, 209, 0.3);
+        }
+
+        .logo-icon i {
+            font-size: 40px;
+            color: white;
+        }
+
+        h1 {
+            color: #0277bd;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #546e7a;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: #f5f5f5;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: #546e7a;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+            color: white;
+            box-shadow: 0 3px 10px rgba(2, 136, 209, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #29b6f6;
+            font-size: 16px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #29b6f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(41, 182, 246, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: #b0bec5;
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: #0288d1;
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: #01579b;
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(2, 136, 209, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(2, 136, 209, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            color: #90a4ae;
+            font-size: 13px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .register-section {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .register-section p {
+            color: #546e7a;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .register-btn {
+            display: inline-block;
+            padding: 10px 30px;
+            background: transparent;
+            color: #0288d1;
+            border: 2px solid #29b6f6;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(2, 136, 209, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 30px 25px;
+                max-width: 95%;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .tab-btn {
+                font-size: 12px;
+                padding: 8px;
+            }
+
+            .logo-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .logo-icon i {
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+            }
+
+            .input-field {
+                padding: 12px 12px 12px 40px;
+                font-size: 13px;
+            }
+
+            .login-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Wave Animation -->
+    <div class="wave-container">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="login-container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h1>Scheme Allocation Platform</h1>
+            <p class="subtitle">Secure Login Portal</p>
+        </div>
+
+        <!-- Login Tabs -->
+        <div class="login-tabs">
+            <button class="tab-btn active" onclick="switchTab('mobile')">
+                <i class="fas fa-mobile-alt"></i> Mobile
+            </button>
+            <button class="tab-btn" onclick="switchTab('email')">
+                <i class="fas fa-envelope"></i> Email
+            </button>
+            <button class="tab-btn" onclick="switchTab('username')">
+                <i class="fas fa-user"></i> Username
+            </button>
+        </div>
+
+        <!-- Mobile Login Tab -->
+        <div id="mobile-tab" class="tab-content active">
+            <form id="mobile-form" onsubmit="handleLogin(event, 'mobile')">
+                <div class="input-group">
+                    <i class="fas fa-mobile-alt"></i>
+                    <input type="tel" class="input-field" id="mobile-input" placeholder="Enter Mobile Number"
+                        maxlength="10">
+                    <div class="error-message" id="mobile-error">Please enter a valid 10-digit mobile number</div>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" onclick="forgotPassword('mobile')">Forgot Mobile Number?</a>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login with Mobile
+                </button>
+            </form>
+        </div>
+
+        <!-- Email Login Tab -->
+        <div id="email-tab" class="tab-content">
+            <form id="email-form" onsubmit="handleLogin(event, 'email')">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" class="input-field" id="email-input" placeholder="Enter Email Address">
+                    <div class="error-message" id="email-error">Please enter a valid email address</div>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" class="input-field" id="email-password" placeholder="Enter Password">
+                    <div class="error-message" id="email-password-error">Password is required</div>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" onclick="forgotPassword('email')">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login with Email
+                </button>
+            </form>
+        </div>
+
+        <!-- Username Login Tab -->
+        <div id="username-tab" class="tab-content">
+            <form id="username-form" onsubmit="handleLogin(event, 'username')">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" class="input-field" id="username-input" placeholder="Enter Username">
+                    <div class="error-message" id="username-error">Username is required</div>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" class="input-field" id="username-password" placeholder="Enter Password">
+                    <div class="error-message" id="username-password-error">Password is required</div>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" onclick="forgotPassword(event, 'username')">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login with Username
+                </button>
+            </form>
+        </div>
+
+        <!-- Register Section -->
+        <div class="register-section">
+            <p>Don't have an account?</p>
+            <a href="register_page.html" class="register-btn" onclick="handleRegister(event)">
+                <i class="fas fa-user-plus"></i> Create Account
+            </a>
+        </div>
+    </div>
+
+    <!-- Include modular JavaScript files -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/api.js"></script>
+
+    <script>
+        // Tab Switching Function
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+
+            // Clear all error messages
+            clearErrors();
+        }
+
+        // Clear all error messages
+        function clearErrors() {
+            const errors = document.querySelectorAll('.error-message');
+            errors.forEach(error => error.style.display = 'none');
+        }
+
+        // Handle Login Form Submission
+        function handleLogin(event, type) {
+            event.preventDefault();
+            clearErrors();
+
+            let isValid = true;
+
+            if (type === 'mobile') {
+                const mobile = document.getElementById('mobile-input').value.trim();
+
+                // Validate using our validation module
+                const mobileError = Validation.rules.mobile(mobile);
+                if (mobileError) {
+                    document.getElementById('mobile-error').style.display = 'block';
+                    UI.toast.error(mobileError);
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Save user data to sessionStorage
+                    Storage.setUser({ mobile, loginType: 'mobile' });
+
+                    // Show success toast instead of alert
+                    UI.toast.success('Login successful! Redirecting to dashboard...');
+
+                    // Redirect after a short delay
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                }
+            } else if (type === 'email') {
+                const email = document.getElementById('email-input').value.trim();
+                const password = document.getElementById('email-password').value.trim();
+
+                // Validate email
+                const emailError = Validation.rules.email(email);
+                if (emailError) {
+                    document.getElementById('email-error').style.display = 'block';
+                    UI.toast.error(emailError);
+                    isValid = false;
+                }
+
+                // Validate password
+                const passwordError = Validation.rules.required(password, 'Password');
+                if (passwordError) {
+                    document.getElementById('email-password-error').style.display = 'block';
+                    UI.toast.error(passwordError);
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Save user data
+                    Storage.setUser({ email, loginType: 'email' });
+
+                    UI.toast.success('Login successful! Redirecting to dashboard...');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                }
+            } else if (type === 'username') {
+                const username = document.getElementById('username-input').value.trim();
+                const password = document.getElementById('username-password').value.trim();
+
+                const usernameError = Validation.rules.required(username, 'Username');
+                if (usernameError) {
+                    document.getElementById('username-error').style.display = 'block';
+                    UI.toast.error(usernameError);
+                    isValid = false;
+                }
+
+                const passwordError = Validation.rules.required(password, 'Password');
+                if (passwordError) {
+                    document.getElementById('username-password-error').style.display = 'block';
+                    UI.toast.error(passwordError);
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Save user data
+                    Storage.setUser({ username, loginType: 'username' });
+
+                    UI.toast.success('Login successful! Redirecting to dashboard...');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                }
+            }
+        }
+
+        // Forgot Password Handler
+        function forgotPassword(event, type) {
+            event.preventDefault();
+            UI.toast.info(`Password recovery initiated for ${type} login. A recovery link will be sent shortly.`);
+        }
+
+        // Register Handler
+        function handleRegister(event) {
+            event.preventDefault();
+            window.location.href = 'register_page.html';
+        }
+
+        // Auto-clear error on input
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('input', function () {
+                const errorElement = this.parentElement.querySelector('.error-message');
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+            });
+        });
+
+        // Log initialization
+        Utils.log('Login page loaded successfully');
+    </script>
+</body>
+
+</html>

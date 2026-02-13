@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheme Tracker - Track Your Applications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Ocean Theme Colors */
+            --ocean-deep: #0A4D68;
+            --ocean-medium: #088395;
+            --ocean-light: #05BFDB;
+            --sky-blue: #00D9FF;
+            --wave-foam: #E8F6F8;
+            --cloud-white: #FFFFFF;
+            --sand-beige: #F5F5F0;
+
+            /* Status Colors */
+            --status-submitted: #3B82F6;
+            --status-review: #F59E0B;
+            --status-approved: #10B981;
+            --status-rejected: #EF4444;
+
+            /* Shadows & Effects */
+            --shadow-sm: 0 2px 8px rgba(10, 77, 104, 0.08);
+            --shadow-md: 0 4px 16px rgba(10, 77, 104, 0.12);
+            --shadow-lg: 0 8px 32px rgba(10, 77, 104, 0.16);
+
+            /* Typography */
+            --font-display: 'Poppins', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #E8F6F8 0%, #FFFFFF 50%, #E8F6F8 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--ocean-deep);
+            line-height: 1.6;
+        }
+
+        /* Decorative Ocean Wave Background */
+        body::before {
+            content: '';
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,10 600,50 T1200,50 L1200,120 L0,120 Z" fill="%2305BFDB" opacity="0.1"/><path d="M0,70 Q300,30 600,70 T1200,70 L1200,120 L0,120 Z" fill="%23088395" opacity="0.08"/></svg>') repeat-x bottom;
+            background-size: 1200px 120px;
+            pointer-events: none;
+            z-index: 0;
+            animation: wave 20s linear infinite;
+        }
+
+        @keyframes wave {
+            0% {
+                background-position-x: 0;
+            }
+
+            100% {
+                background-position-x: 1200px;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-medium) 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* WhatsApp Notice */
+        .whatsapp-notice {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .whatsapp-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-text {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Controls Section */
+        .controls {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.6s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-label {
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--ocean-deep);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .filter-pill {
+            padding: 0.625rem 1.25rem;
+            border: 2px solid var(--ocean-light);
+            background: white;
+            color: var(--ocean-medium);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-display);
+            letter-spacing: 0.3px;
+        }
+
+        .filter-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-pill.active {
+            background: linear-gradient(135deg, var(--ocean-medium) 0%, var(--ocean-light) 100%);
+            color: white;
+            border-color: var(--ocean-medium);
+        }
+
+        /* Schemes Grid */
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Scheme Card */
+        .scheme-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out backwards;
+        }
+
+        .scheme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--ocean-light), var(--sky-blue));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--ocean-light);
+        }
+
+        .scheme-card:hover::before {
+            opacity: 1;
+        }
+
+        .scheme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .scheme-name {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            line-height: 1.3;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-family: var(--font-display);
+        }
+
+        .status-submitted {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--status-submitted);
+        }
+
+        .status-review {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--status-review);
+        }
+
+        .status-approved {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--status-approved);
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--status-rejected);
+        }
+
+        .scheme-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--wave-foam);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--ocean-medium);
+            min-width: 90px;
+        }
+
+        .info-value {
+            color: var(--ocean-deep);
+            font-weight: 600;
+        }
+
+        /* Details Section */
+        .scheme-details {
+            margin-top: 1rem;
+        }
+
+        .details-toggle {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--wave-foam) 0%, rgba(5, 191, 219, 0.1) 100%);
+            border: 2px solid var(--ocean-light);
+            border-radius: 12px;
+            color: var(--ocean-medium);
+            font-weight: 700;
+            font-family: var(--font-display);
+            font-size: 0.938rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .details-toggle:hover {
+            background: linear-gradient(135deg, var(--ocean-light) 0%, var(--sky-blue) 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .details-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .details-content.expanded {
+            max-height: 1000px;
+        }
+
+        .details-inner {
+            padding: 1.5rem;
+            background: var(--wave-foam);
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        /* Approved Benefits */
+        .benefits-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--status-approved);
+        }
+
+        .benefit-title {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--status-approved);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .benefit-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.875rem;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .benefit-label {
+            font-weight: 600;
+            color: var(--ocean-deep);
+            font-size: 0.875rem;
+        }
+
+        .benefit-value {
+            font-weight: 800;
+            color: var(--status-approved);
+            font-size: 1.125rem;
+            font-family: var(--font-display);
+        }
+
+        /* Project Section */
+        .project-section {
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .project-name {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: var(--ocean-medium);
+            font-size: 0.938rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .income-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border-radius: 8px;
+        }
+
+        .income-label {
+            font-weight: 600;
+            color: var(--ocean-deep);
+        }
+
+        .income-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--status-approved);
+        }
+
+        /* Rejected Reasons */
+        .rejection-section {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--status-rejected);
+        }
+
+        .rejection-title {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--status-rejected);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rejection-reason {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            color: var(--ocean-deep);
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .helpful-message {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1rem;
+            border-radius: 8px;
+            color: var(--ocean-medium);
+            font-size: 0.938rem;
+            line-height: 1.6;
+            border: 2px dashed rgba(239, 68, 68, 0.3);
+        }
+
+        .helpful-message strong {
+            color: var(--ocean-deep);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-text {
+            color: var(--ocean-medium);
+            font-size: 1.125rem;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--wave-foam);
+            border-top: 4px solid var(--ocean-light);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: var(--ocean-medium);
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 1.125rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.75rem;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.25rem;
+            }
+
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .schemes-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .filter-pills {
+                justify-content: stretch;
+            }
+
+            .filter-pill {
+                flex: 1;
+                text-align: center;
+                min-width: 0;
+            }
+
+            .whatsapp-notice {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .scheme-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .status-badge {
+                align-self: flex-start;
+            }
+
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .info-label {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">📋</div>
+                <div>
+                    <div class="header-title">Scheme Tracker</div>
+                    <div class="header-subtitle">Track Your Scheme Applications</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- WhatsApp Notice -->
+        <div class="whatsapp-notice">
+            <div class="whatsapp-icon">💬</div>
+            <div class="whatsapp-text">
+                You will receive status updates on WhatsApp whenever your application status changes
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Status Filters -->
+            <div class="control-group">
+                <label class="control-label">Filter by Status</label>
+                <div class="filter-pills">
+                    <button class="filter-pill active" data-status="all">All Schemes</button>
+                    <button class="filter-pill" data-status="submitted">Submitted</button>
+                    <button class="filter-pill" data-status="review">Under Review</button>
+                    <button class="filter-pill" data-status="approved">Approved</button>
+                    <button class="filter-pill" data-status="rejected">Rejected</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading your schemes...</div>
+        </div>
+
+        <!-- Schemes Grid -->
+        <div id="schemesGrid" class="schemes-grid" style="display: none;">
+            <!-- Scheme cards will be dynamically inserted here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📝</div>
+            <div class="empty-title">No Schemes Found</div>
+            <div class="empty-text">Try adjusting your filters or search</div>
+        </div>
+    </div>
+
+    <script>
+        // SAMPLE DATA (Replace with Firebase integration)
+        const sampleSchemes = [
+            {
+                id: "APP001",
+                schemeName: "Pradhan Mantri Awas Yojana",
+                familyMember: "Rajesh Kumar",
+                appliedDate: "2024-01-15",
+                status: "approved",
+                benefit: {
+                    monthlyAmount: 2500,
+                    startDate: "2024-02-01",
+                    duration: "Monthly for 20 years"
+                },
+                project: {
+                    name: "New Pucca House",
+                    description: "Built a two-room concrete house with proper sanitation and water connection",
+                    monthlyValue: "Own house - No rent expense of ₹3000/month"
+                }
+            },
+            {
+                id: "APP002",
+                schemeName: "Pradhan Mantri Mudra Yojana",
+                familyMember: "Rajesh Kumar",
+                appliedDate: "2024-03-10",
+                status: "approved",
+                benefit: {
+                    monthlyAmount: 0,
+                    startDate: "2024-04-01",
+                    duration: "One-time loan of ₹50,000"
+                },
+                project: {
+                    name: "Tailoring Shop",
+                    description: "Started a small tailoring business with two sewing machines and basic materials",
+                    monthlyValue: "₹8,000 - ₹12,000"
+                }
+            },
+            {
+                id: "APP003",
+                schemeName: "National Social Assistance Programme",
+                familyMember: "Lakshmi Devi (Mother)",
+                appliedDate: "2024-02-20",
+                status: "approved",
+                benefit: {
+                    monthlyAmount: 500,
+                    startDate: "2024-03-01",
+                    duration: "Monthly pension"
+                }
+            },
+            {
+                id: "APP004",
+                schemeName: "Kisan Credit Card Scheme",
+                familyMember: "Rajesh Kumar",
+                appliedDate: "2024-04-05",
+                status: "review"
+            },
+            {
+                id: "APP005",
+                schemeName: "PM Kisan Samman Nidhi",
+                familyMember: "Rajesh Kumar",
+                appliedDate: "2023-12-15",
+                status: "rejected",
+                rejection: {
+                    reason: "Land ownership documents were not clear. The land record (7/12) shows joint ownership but only one name was mentioned in the application.",
+                    message: "You can reapply after updating your land ownership documents. Please submit clear 7/12 extract showing all owners."
+                }
+            },
+            {
+                id: "APP006",
+                schemeName: "Atal Pension Yojana",
+                familyMember: "Priya Kumar (Wife)",
+                appliedDate: "2024-01-25",
+                status: "submitted"
+            },
+            {
+                id: "APP007",
+                schemeName: "Beti Bachao Beti Padhao",
+                familyMember: "Anjali Kumar (Daughter)",
+                appliedDate: "2024-03-15",
+                status: "review"
+            },
+            {
+                id: "APP008",
+                schemeName: "Stand Up India Scheme",
+                familyMember: "Priya Kumar (Wife)",
+                appliedDate: "2024-02-01",
+                status: "rejected",
+                rejection: {
+                    reason: "Business plan was incomplete. The application did not include details about how the loan amount will be used and expected income from the business.",
+                    message: "You can reapply after preparing a detailed business plan. You may visit your nearest bank branch for guidance."
+                }
+            }
+        ];
+
+        // State Management
+        let allSchemes = [...sampleSchemes];
+        let filteredSchemes = [...sampleSchemes];
+        let currentStatusFilter = 'all';
+
+        // DOM Elements
+        const schemesGrid = document.getElementById('schemesGrid');
+        const emptyState = document.getElementById('emptyState');
+        const loadingState = document.getElementById('loadingState');
+        const filterPills = document.querySelectorAll('.filter-pill');
+
+        // Initialize
+        function init() {
+            // Simulate loading
+            setTimeout(() => {
+                loadingState.style.display = 'none';
+                renderSchemes();
+                setupEventListeners();
+            }, 1000);
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Status filter pills
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    filterPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    currentStatusFilter = pill.dataset.status;
+                    filterAndRenderSchemes();
+                });
+            });
+        }
+
+        // Filter schemes based on current filters
+        function filterAndRenderSchemes() {
+            filteredSchemes = allSchemes.filter(scheme => {
+                // Status filter
+                const statusMatch = currentStatusFilter === 'all' || scheme.status === currentStatusFilter;
+
+                return statusMatch;
+            });
+
+            renderSchemes();
+        }
+
+        // Render schemes
+        function renderSchemes() {
+            if (filteredSchemes.length === 0) {
+                schemesGrid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            schemesGrid.style.display = 'grid';
+            schemesGrid.innerHTML = '';
+
+            filteredSchemes.forEach((scheme, index) => {
+                const card = createSchemeCard(scheme, index);
+                schemesGrid.appendChild(card);
+            });
+        }
+
+        // Create scheme card
+        function createSchemeCard(scheme, index) {
+            const card = document.createElement('div');
+            card.className = 'scheme-card';
+            card.style.animationDelay = `${index * 0.1}s`;
+
+            const statusClass = `status-${scheme.status}`;
+            const statusText = {
+                'submitted': 'Submitted',
+                'review': 'Under Review',
+                'approved': 'Approved',
+                'rejected': 'Rejected'
+            }[scheme.status];
+
+            card.innerHTML = `
+                <div class="scheme-header">
+                    <div class="scheme-name">${scheme.schemeName}</div>
+                    <div class="status-badge ${statusClass}">${statusText}</div>
+                </div>
+                
+                <div class="scheme-info">
+                    <div class="info-row">
+                        <span class="info-label">Application ID:</span>
+                        <span class="info-value">${scheme.id}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Applied By:</span>
+                        <span class="info-value">${scheme.familyMember}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Applied On:</span>
+                        <span class="info-value">${formatDate(scheme.appliedDate)}</span>
+                    </div>
+                </div>
+
+                ${createDetailsSection(scheme)}
+            `;
+
+            return card;
+        }
+
+        // Create details section based on status
+        function createDetailsSection(scheme) {
+            if (scheme.status === 'submitted' || scheme.status === 'review') {
+                return `
+                    <div class="scheme-details">
+                        <div class="helpful-message">
+                            ${scheme.status === 'submitted'
+                        ? '✓ Your application has been submitted successfully. You will be notified about the review process.'
+                        : '⏳ Your application is being reviewed by the authorities. This may take a few days.'}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const detailsId = `details-${scheme.id}`;
+            let detailsContent = '';
+
+            if (scheme.status === 'approved') {
+                detailsContent = createApprovedDetails(scheme);
+            } else if (scheme.status === 'rejected') {
+                detailsContent = createRejectedDetails(scheme);
+            }
+
+            return `
+                <div class="scheme-details">
+                    <button class="details-toggle" onclick="toggleDetails('${detailsId}')">
+                        <span id="toggle-text-${detailsId}">View Details</span>
+                        <span id="toggle-icon-${detailsId}">▼</span>
+                    </button>
+                    <div id="${detailsId}" class="details-content">
+                        <div class="details-inner">
+                            ${detailsContent}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create approved scheme details
+        function createApprovedDetails(scheme) {
+            let html = `
+                <div class="benefits-section">
+                    <div class="benefit-title">✓ Scheme Benefits</div>
+                    <div class="benefit-grid">
+            `;
+
+            if (scheme.benefit.monthlyAmount > 0) {
+                html += `
+                    <div class="benefit-item">
+                        <span class="benefit-label">Monthly Benefit:</span>
+                        <span class="benefit-value">₹${scheme.benefit.monthlyAmount.toLocaleString()}</span>
+                    </div>
+                `;
+            }
+
+            html += `
+                    <div class="benefit-item">
+                        <span class="benefit-label">Started From:</span>
+                        <span class="benefit-value">${formatDate(scheme.benefit.startDate)}</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-label">Duration:</span>
+                        <span class="benefit-value">${scheme.benefit.duration}</span>
+                    </div>
+                </div>
+            </div>
+            `;
+
+            if (scheme.project) {
+                html += `
+                    <div class="project-section">
+                        <div class="project-name">📊 ${scheme.project.name}</div>
+                        <div class="project-description">${scheme.project.description}</div>
+                        <div class="income-display">
+                            <span class="income-label">Monthly Income/Benefit:</span>
+                            <span class="income-value">${scheme.project.monthlyValue}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        // Create rejected scheme details
+        function createRejectedDetails(scheme) {
+            return `
+                <div class="rejection-section">
+                    <div class="rejection-title">⚠️ Why was it rejected?</div>
+                    <div class="rejection-reason">
+                        ${scheme.rejection.reason}
+                    </div>
+                    <div class="helpful-message">
+                        <strong>What you can do:</strong><br>
+                        ${scheme.rejection.message}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Toggle details section
+        function toggleDetails(detailsId) {
+            const detailsContent = document.getElementById(detailsId);
+            const toggleText = document.getElementById(`toggle-text-${detailsId}`);
+            const toggleIcon = document.getElementById(`toggle-icon-${detailsId}`);
+
+            const isExpanded = detailsContent.classList.contains('expanded');
+
+            if (isExpanded) {
+                detailsContent.classList.remove('expanded');
+                toggleText.textContent = 'View Details';
+                toggleIcon.textContent = '▼';
+            } else {
+                detailsContent.classList.add('expanded');
+                toggleText.textContent = 'Hide Details';
+                toggleIcon.textContent = '▲';
+            }
+        }
+
+        // Format date helper
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-IN', options);
+        }
+
+        // Initialize app
+        init();
+
+        // Make toggleDetails available globally
+        window.toggleDetails = toggleDetails;
+    </script>
+</body>
+
+</html>

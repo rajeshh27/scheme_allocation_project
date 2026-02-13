@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+    <meta charset=\"UTF-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+    <title>Personalized Eligibility Questions - Scheme Allocation Platform</title>
+    <link rel=\"stylesheet\" href=\"page2.css\">
+    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">
+    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>
+    <link href=\"https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap\" rel=\"stylesheet\">
+</head>
+<body>
+    <div class=\"container\">
+        <div class=\"card\">
+            <div class=\"header\">
+                <h1 data-testid=\"page-title\">Tell Us More About You</h1>
+                <p class=\"subtitle\">Help us find the best schemes for you. All questions are optional.</p>
+            </div>
+
+            <form id=\"eligibilityForm\" data-testid=\"eligibility-form\">
+                <!-- Women-related Questions -->
+                <div id=\"womenSection\" class=\"question-section\" style=\"display: none;\">
+                    <h2 class=\"section-title\">Women's Welfare</h2>
+                    
+                    <div class=\"form-group\">
+                        <label for=\"pregnancyStatus\">Are you currently pregnant or have children under 6 years?</label>
+                        <select id=\"pregnancyStatus\" data-testid=\"pregnancy-status-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"pregnant\">Currently Pregnant</option>
+                            <option value=\"children_under_6\">Have Children Under 6</option>
+                            <option value=\"both\">Both</option>
+                            <option value=\"none\">None</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"healthNeeds\">Do you have any specific health needs?</label>
+                        <select id=\"healthNeeds\" data-testid=\"health-needs-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"maternal_health\">Maternal Health Services</option>
+                            <option value=\"reproductive_health\">Reproductive Health Services</option>
+                            <option value=\"general_health\">General Health Checkups</option>
+                            <option value=\"none\">No Specific Needs</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Young Women Questions (18-40) -->
+                <div id=\"youngWomenSection\" class=\"question-section\" style=\"display: none;\">
+                    <h2 class=\"section-title\">Career & Development</h2>
+                    
+                    <div class=\"form-group\">
+                        <label for=\"careerInterest\">Are you interested in career development programs?</label>
+                        <select id=\"careerInterest\" data-testid=\"career-interest-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"skill_training\">Skill Training Programs</option>
+                            <option value=\"entrepreneurship\">Entrepreneurship Support</option>
+                            <option value=\"job_placement\">Job Placement Assistance</option>
+                            <option value=\"not_interested\">Not Interested</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Married Questions -->
+                <div id=\"marriedSection\" class=\"question-section\" style=\"display: none;\">
+                    <h2 class=\"section-title\">Family Welfare</h2>
+                    
+                    <div class=\"form-group\">
+                        <label for=\"familySize\">How many members are in your family?</label>
+                        <select id=\"familySize\" data-testid=\"family-size-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"2\">2 Members</option>
+                            <option value=\"3-4\">3-4 Members</option>
+                            <option value=\"5-6\">5-6 Members</option>
+                            <option value=\"7+\">7 or More Members</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"housingStatus\">Do you own a house?</label>
+                        <select id=\"housingStatus\" data-testid=\"housing-status-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"own\">Yes, I Own a House</option>
+                            <option value=\"rented\">Living in Rented Property</option>
+                            <option value=\"no_house\">Don't Have a House</option>
+                            <option value=\"family_house\">Living in Family House</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"childrenEducation\">Do you need support for children's education?</label>
+                        <select id=\"childrenEducation\" data-testid=\"children-education-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"yes_school\">Yes, School Level</option>
+                            <option value=\"yes_college\">Yes, College Level</option>
+                            <option value=\"yes_both\">Yes, Both Levels</option>
+                            <option value=\"no\">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Widow Questions -->
+                <div id=\"widowSection\" class=\"question-section\" style=\"display: none;\">
+                    <h2 class=\"section-title\">Financial Support</h2>
+                    
+                    <div class=\"form-group\">
+                        <label for=\"pensionStatus\">Are you currently receiving any pension?</label>
+                        <select id=\"pensionStatus\" data-testid=\"pension-status-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"receiving\">Yes, Receiving Pension</option>
+                            <option value=\"applied\">Applied, Waiting</option>
+                            <option value=\"not_applied\">Not Applied</option>
+                            <option value=\"not_aware\">Not Aware of Schemes</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"dependents\">How many dependents do you have?</label>
+                        <select id=\"dependents\" data-testid=\"dependents-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"none\">None</option>
+                            <option value=\"1-2\">1-2 Dependents</option>
+                            <option value=\"3-4\">3-4 Dependents</option>
+                            <option value=\"5+\">5 or More</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"financialSupport\">What type of financial support do you need most?</label>
+                        <select id=\"financialSupport\" data-testid=\"financial-support-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"monthly_pension\">Monthly Pension</option>
+                            <option value=\"healthcare\">Healthcare Support</option>
+                            <option value=\"housing\">Housing Assistance</option>
+                            <option value=\"education\">Children's Education</option>
+                            <option value=\"skill_training\">Skill Training for Employment</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Student Questions -->
+                <div id=\"studentSection\" class=\"question-section\" style=\"display: none;\">
+                    <h2 class=\"section-title\">Education & Scholarships</h2>
+                    
+                    <div class=\"form-group\">
+                        <label for=\"educationLevel\">What is your current education level?</label>
+                        <select id=\"educationLevel\" data-testid=\"education-level-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"school\">School (1st-12th)</option>
+                            <option value=\"undergraduate\">Undergraduate</option>
+                            <option value=\"postgraduate\">Postgraduate</option>
+                            <option value=\"phd\">PhD/Research</option>
+                            <option value=\"vocational\">Vocational Training</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"fieldOfStudy\">What is your field of study?</label>
+                        <select id=\"fieldOfStudy\" data-testid=\"field-of-study-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"engineering\">Engineering/Technology</option>
+                            <option value=\"medical\">Medical/Healthcare</option>
+                            <option value=\"science\">Science</option>
+                            <option value=\"commerce\">Commerce/Business</option>
+                            <option value=\"arts\">Arts/Humanities</option>
+                            <option value=\"law\">Law</option>
+                            <option value=\"agriculture\">Agriculture</option>
+                            <option value=\"other\">Other</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"scholarshipInterest\">Are you looking for scholarships?</label>
+                        <select id=\"scholarshipInterest\" data-testid=\"scholarship-interest-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"merit\">Merit-based Scholarship</option>
+                            <option value=\"need\">Need-based Scholarship</option>
+                            <option value=\"both\">Both Merit & Need-based</option>
+                            <option value=\"not_needed\">Not Needed</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"hostelNeeds\">Do you need hostel or accommodation support?</label>
+                        <select id=\"hostelNeeds\" data-testid=\"hostel-needs-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"yes\">Yes, Need Hostel Support</option>
+                            <option value=\"no\">No, Living at Home/Own Accommodation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Unemployed/Self-employed Questions -->
+                <div id=\"employmentSection\" class=\"question-section\" style=\"display: none;\">
+                    <h2 class=\"section-title\">Employment & Skills</h2>
+                    
+                    <div class=\"form-group\">
+                        <label for=\"jobSearchDuration\">How long have you been looking for employment?</label>
+                        <select id=\"jobSearchDuration\" data-testid=\"job-search-duration-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"less_3months\">Less than 3 months</option>
+                            <option value=\"3_6months\">3-6 months</option>
+                            <option value=\"6_12months\">6-12 months</option>
+                            <option value=\"more_1year\">More than 1 year</option>
+                            <option value=\"not_searching\">Not Actively Searching</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"skillTraining\">Are you interested in skill training programs?</label>
+                        <select id=\"skillTraining\" data-testid=\"skill-training-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"computer\">Computer/IT Skills</option>
+                            <option value=\"vocational\">Vocational Training</option>
+                            <option value=\"language\">Language Skills</option>
+                            <option value=\"technical\">Technical Skills</option>
+                            <option value=\"soft_skills\">Soft Skills/Communication</option>
+                            <option value=\"not_interested\">Not Interested</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"businessInterest\">Are you interested in starting your own business?</label>
+                        <select id=\"businessInterest\" data-testid=\"business-interest-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"yes_planning\">Yes, Planning to Start</option>
+                            <option value=\"yes_need_loan\">Yes, Need Business Loan</option>
+                            <option value=\"yes_need_training\">Yes, Need Training</option>
+                            <option value=\"already_running\">Already Running a Business</option>
+                            <option value=\"not_interested\">Not Interested</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"loanRequirement\">Do you need a loan for business or personal needs?</label>
+                        <select id=\"loanRequirement\" data-testid=\"loan-requirement-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"business_loan\">Business Loan</option>
+                            <option value=\"education_loan\">Education Loan</option>
+                            <option value=\"housing_loan\">Housing Loan</option>
+                            <option value=\"personal_loan\">Personal Loan</option>
+                            <option value=\"not_needed\">Not Needed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Special Category Questions -->
+                <div id=\"specialCategorySection\" class=\"question-section\" style=\"display: none;\">
+                    <h2 class=\"section-title\">Special Category Benefits</h2>
+                    
+                    <div class=\"form-group\">
+                        <label for=\"categoryBenefits\">What type of benefits are you looking for?</label>
+                        <select id=\"categoryBenefits\" data-testid=\"category-benefits-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"education\">Educational Benefits</option>
+                            <option value=\"employment\">Employment Opportunities</option>
+                            <option value=\"business\">Business/Entrepreneurship Support</option>
+                            <option value=\"housing\">Housing Schemes</option>
+                            <option value=\"healthcare\">Healthcare Services</option>
+                            <option value=\"financial\">Financial Assistance</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"certificateStatus\">Do you have a valid category certificate?</label>
+                        <select id=\"certificateStatus\" data-testid=\"certificate-status-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"yes\">Yes, I Have Valid Certificate</option>
+                            <option value=\"expired\">Have Certificate but Expired</option>
+                            <option value=\"applied\">Applied, Processing</option>
+                            <option value=\"no\">Don't Have Certificate</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Senior Citizen Questions -->
+                <div id=\"seniorCitizenSection\" class=\"question-section\" style=\"display: none;\">
+                    <h2 class=\"section-title\">Senior Citizen Support</h2>
+                    
+                    <div class=\"form-group\">
+                        <label for=\"healthCondition\">How would you describe your current health?</label>
+                        <select id=\"healthCondition\" data-testid=\"health-condition-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"excellent\">Excellent</option>
+                            <option value=\"good\">Good</option>
+                            <option value=\"fair\">Fair</option>
+                            <option value=\"poor\">Poor - Need Regular Medical Care</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"seniorPension\">Are you receiving senior citizen pension?</label>
+                        <select id=\"seniorPension\" data-testid=\"senior-pension-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"receiving\">Yes, Receiving Pension</option>
+                            <option value=\"applied\">Applied, Waiting</option>
+                            <option value=\"not_applied\">Not Applied</option>
+                            <option value=\"not_eligible\">Not Eligible</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"caretakerNeeds\">Do you need caretaker or assistance services?</label>
+                        <select id=\"caretakerNeeds\" data-testid=\"caretaker-needs-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"yes_full_time\">Yes, Full-time Care Needed</option>
+                            <option value=\"yes_part_time\">Yes, Part-time Assistance</option>
+                            <option value=\"occasional\">Occasional Help Needed</option>
+                            <option value=\"no\">No, Managing Independently</option>
+                        </select>
+                    </div>
+
+                    <div class=\"form-group\">
+                        <label for=\"seniorHealthcare\">What healthcare services do you need?</label>
+                        <select id=\"seniorHealthcare\" data-testid=\"senior-healthcare-select\">
+                            <option value=\"\">Select an option</option>
+                            <option value=\"regular_checkup\">Regular Health Checkups</option>
+                            <option value=\"chronic_disease\">Chronic Disease Management</option>
+                            <option value=\"emergency\">Emergency Healthcare</option>
+                            <option value=\"home_care\">Home Healthcare Services</option>
+                            <option value=\"none\">No Specific Needs</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class=\"button-container\">
+                    <button type=\"button\" id=\"continueBtn\" class=\"continue-btn\" data-testid=\"continue-button\">
+                        Continue to Results
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src=\"page2.js\"></script>
+</body>
+</html>
+
+Observation: Create successful: /app/frontend/public/page2.html

@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Scheme Allocation Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      /* Ocean Theme Colors */
+      --ocean-deep: #0A4D68;
+      --ocean-medium: #088395;
+      --ocean-light: #05BFDB;
+      --sky-blue: #00D9FF;
+      --wave-foam: #E8F6F8;
+      --cloud-white: #FFFFFF;
+      --sand-beige: #F5F5F0;
+
+      /* Status Colors */
+      --status-new: #8B5CF6;
+      --status-submitted: #3B82F6;
+      --status-review: #F59E0B;
+      --status-approved: #10B981;
+      --status-rejected: #EF4444;
+
+      /* Badge Colors */
+      --badge-user: #06B6D4;
+      --badge-family: #EC4899;
+      --badge-both: #8B5CF6;
+
+      /* Shadows & Effects */
+      --shadow-sm: 0 2px 8px rgba(10, 77, 104, 0.08);
+      --shadow-md: 0 4px 16px rgba(10, 77, 104, 0.12);
+      --shadow-lg: 0 8px 32px rgba(10, 77, 104, 0.16);
+      --shadow-xl: 0 12px 40px rgba(10, 77, 104, 0.2);
+
+      /* Typography */
+      --font-display: 'Poppins', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #E8F6F8 0%, #FFFFFF 50%, #E8F6F8 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--ocean-deep);
+      line-height: 1.6;
+    }
+
+    /* Decorative Ocean Wave Background */
+    body::before {
+      content: '';
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,10 600,50 T1200,50 L1200,120 L0,120 Z" fill="%2305BFDB" opacity="0.1"/><path d="M0,70 Q300,30 600,70 T1200,70 L1200,120 L0,120 Z" fill="%23088395" opacity="0.08"/></svg>') repeat-x bottom;
+      background-size: 1200px 120px;
+      pointer-events: none;
+      z-index: 0;
+      animation: wave 20s linear infinite;
+    }
+
+    @keyframes wave {
+      0% {
+        background-position-x: 0;
+      }
+
+      100% {
+        background-position-x: 1200px;
+      }
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-medium) 100%);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: var(--shadow-lg);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: white;
+    }
+
+    .nav-icon {
+      font-size: 1.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.625rem 1.25rem;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+      margin-bottom: 2rem;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .welcome-text {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-subtext {
+      color: var(--ocean-medium);
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.6s ease-out backwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.blue {
+      background: linear-gradient(135deg, rgba(5, 191, 219, 0.2), rgba(0, 217, 255, 0.2));
+      color: var(--ocean-light);
+    }
+
+    .stat-icon.pink {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(219, 39, 119, 0.2));
+      color: #EC4899;
+    }
+
+    .stat-icon.green {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+      color: var(--status-approved);
+    }
+
+    .stat-icon.purple {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(124, 58, 237, 0.2));
+      color: var(--status-new);
+    }
+
+    .stat-content {
+      flex: 1;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      color: var(--ocean-medium);
+      font-size: 0.938rem;
+      font-weight: 600;
+    }
+
+    /* WhatsApp Banner */
+    .whatsapp-banner {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.6s ease-out 0.3s backwards;
+    }
+
+    .whatsapp-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .whatsapp-content {
+      flex: 1;
+    }
+
+    .whatsapp-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .whatsapp-text {
+      font-size: 0.875rem;
+      opacity: 0.95;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      animation: fadeIn 0.6s ease-out 0.4s backwards;
+    }
+
+    .action-btn {
+      padding: 0.875rem 1.5rem;
+      background: white;
+      border: 2px solid var(--ocean-light);
+      color: var(--ocean-medium);
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.938rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .action-btn:hover {
+      background: linear-gradient(135deg, var(--ocean-light), var(--sky-blue));
+      color: white;
+      border-color: var(--ocean-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Filters */
+    .filters-section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2rem;
+      animation: fadeIn 0.6s ease-out 0.5s backwards;
+    }
+
+    .filters-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .filter-pill {
+      padding: 0.625rem 1.25rem;
+      border: 2px solid var(--ocean-light);
+      background: white;
+      color: var(--ocean-medium);
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-display);
+    }
+
+    .filter-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, var(--ocean-medium), var(--ocean-light));
+      color: white;
+      border-color: var(--ocean-medium);
+    }
+
+    /* Category Section */
+    .category-section {
+      margin-bottom: 3rem;
+      animation: fadeIn 0.6s ease-out backwards;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-left: 0.5rem;
+    }
+
+    .category-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--ocean-light), var(--sky-blue));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .category-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+    }
+
+    .category-count {
+      margin-left: auto;
+      background: var(--wave-foam);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      color: var(--ocean-medium);
+      font-size: 0.938rem;
+    }
+
+    /* Horizontal Scroll Container */
+    .schemes-scroll {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding: 1rem 0.5rem 1.5rem;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .schemes-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .schemes-scroll::-webkit-scrollbar-track {
+      background: var(--wave-foam);
+      border-radius: 10px;
+    }
+
+    .schemes-scroll::-webkit-scrollbar-thumb {
+      background: var(--sky-light);
+      border-radius: 10px;
+    }
+
+    .schemes-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--ocean-light);
+    }
+
+    /* Scheme Card */
+    .scheme-card {
+      flex: 0 0 340px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    .scheme-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--ocean-light), var(--sky-blue));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .scheme-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--ocean-light);
+    }
+
+    .scheme-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Scheme Card Badges */
+    .card-badges {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 10;
+    }
+
+    .badge {
+      padding: 0.375rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .badge-new {
+      background: linear-gradient(135deg, var(--status-new), #7C3AED);
+      color: white;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .badge-user {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--badge-user);
+      border: 2px solid var(--badge-user);
+    }
+
+    .badge-family {
+      background: rgba(236, 72, 153, 0.15);
+      color: var(--badge-family);
+      border: 2px solid var(--badge-family);
+    }
+
+    .badge-both {
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--badge-both);
+      border: 2px solid var(--badge-both);
+    }
+
+    .badge-status {
+      font-size: 0.688rem;
+    }
+
+    .badge-submitted {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--status-submitted);
+    }
+
+    .badge-review {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--status-review);
+    }
+
+    .badge-approved {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--status-approved);
+    }
+
+    .badge-rejected {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--status-rejected);
+    }
+
+    /* Scheme Card Content */
+    .scheme-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--wave-foam), var(--cloud-white));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .scheme-content {
+      padding: 1.5rem;
+    }
+
+    .scheme-name {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .scheme-eligibility {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, rgba(5, 191, 219, 0.08), rgba(0, 217, 255, 0.08));
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--ocean-light);
+    }
+
+    .eligibility-icon {
+      color: var(--ocean-light);
+      font-size: 1.125rem;
+    }
+
+    .eligibility-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ocean-medium);
+    }
+
+    .scheme-benefit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.875rem;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(5, 150, 105, 0.08));
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ocean-deep);
+    }
+
+    .benefit-amount {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--status-approved);
+    }
+
+    .scheme-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-apply,
+    .btn-track,
+    .btn-details {
+      flex: 1;
+      padding: 0.875rem;
+      border: none;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.938rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-apply {
+      background: linear-gradient(135deg, var(--ocean-medium), var(--ocean-light));
+      color: white;
+      box-shadow: 0 4px 12px rgba(8, 131, 149, 0.3);
+    }
+
+    .btn-apply:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(8, 131, 149, 0.4);
+    }
+
+    .btn-apply:disabled {
+      background: #D1D5DB;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .btn-track {
+      background: linear-gradient(135deg, var(--status-review), #F59E0B);
+      color: white;
+    }
+
+    .btn-track:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-details {
+      background: white;
+      color: var(--ocean-medium);
+      border: 2px solid var(--ocean-light);
+    }
+
+    .btn-details:hover {
+      background: var(--wave-foam);
+      transform: translateY(-2px);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 77, 104, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+      animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      padding: 2rem;
+      border-bottom: 2px solid var(--wave-foam);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 40px;
+      height: 40px;
+      background: var(--wave-foam);
+      border: none;
+      border-radius: 50%;
+      color: var(--ocean-medium);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--ocean-light);
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    .modal-scheme-name {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      margin-bottom: 0.5rem;
+      padding-right: 3rem;
+    }
+
+    .modal-scheme-category {
+      color: var(--ocean-medium);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .modal-section {
+      margin-bottom: 2rem;
+    }
+
+    .modal-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .eligibility-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .eligibility-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.875rem;
+      background: var(--wave-foam);
+      border-radius: 10px;
+    }
+
+    .eligibility-item i {
+      color: var(--status-approved);
+      margin-top: 0.25rem;
+    }
+
+    .eligibility-item-text {
+      flex: 1;
+      font-weight: 600;
+      color: var(--ocean-deep);
+    }
+
+    .benefit-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+      padding: 1.5rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--status-approved);
+    }
+
+    .benefit-amount-large {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--status-approved);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-description {
+      color: var(--ocean-medium);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .rejection-box {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+      padding: 1.5rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--status-rejected);
+    }
+
+    .rejection-reason {
+      font-weight: 600;
+      color: var(--ocean-deep);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .helpful-message {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 0.938rem;
+      color: var(--ocean-medium);
+    }
+
+    .modal-footer {
+      padding: 1.5rem 2rem;
+      border-top: 2px solid var(--wave-foam);
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-modal {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-modal-primary {
+      background: linear-gradient(135deg, var(--ocean-medium), var(--ocean-light));
+      color: white;
+    }
+
+    .btn-modal-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(8, 131, 149, 0.3);
+    }
+
+    .btn-modal-secondary {
+      background: white;
+      color: var(--ocean-medium);
+      border: 2px solid var(--ocean-light);
+    }
+
+    .btn-modal-secondary:hover {
+      background: var(--wave-foam);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .empty-icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.4;
+    }
+
+    .empty-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      margin-bottom: 0.75rem;
+    }
+
+    .empty-text {
+      color: var(--ocean-medium);
+      font-size: 1.125rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 4rem;
+    }
+
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid var(--wave-foam);
+      border-top: 5px solid var(--ocean-light);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1.5rem;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-text {
+      color: var(--ocean-medium);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-family: var(--font-display);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .scheme-card {
+        flex: 0 0 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+      }
+
+      .welcome-text {
+        font-size: 1.5rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-actions {
+        flex-direction: column;
+      }
+
+      .action-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .category-title {
+        font-size: 1.375rem;
+      }
+
+      .scheme-card {
+        flex: 0 0 280px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+
+      .welcome-section {
+        padding: 1.5rem;
+      }
+
+      .stat-card {
+        padding: 1.25rem;
+      }
+
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      .scheme-card {
+        flex: 0 0 260px;
+      }
+
+      .modal-content {
+        border-radius: 16px;
+      }
+
+      .modal-header,
+      .modal-body,
+      .modal-footer {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="#" class="nav-brand">
+        <i class="fas fa-compass nav-icon"></i>
+        <span>Scheme Platform</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="scheme-tracker.html" class="nav-link"><i class="fas fa-chart-line"></i> Tracker</a></li>
+        <li><a href="all-schemes-explorer.html" class="nav-link"><i class="fas fa-search"></i> All Schemes</a></li>
+        <li><a href="#family-section" class="nav-link"><i class="fas fa-users"></i> Family</a></li>
+        <li><a href="#" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <div class="welcome-text">Welcome back, Rajesh! 👋</div>
+        <div class="welcome-subtext">Here are the schemes available for you and your family</div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card" style="animation-delay: 0.1s;">
+          <div class="stat-icon blue">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-number" id="totalSchemes">0</div>
+            <div class="stat-label">Eligible Schemes</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="animation-delay: 0.2s;">
+          <div class="stat-icon pink">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-number" id="familyMembers">0</div>
+            <div class="stat-label">Family Members</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="animation-delay: 0.3s;">
+          <div class="stat-icon green">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-number" id="approvedSchemes">0</div>
+            <div class="stat-label">Approved Schemes</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="animation-delay: 0.4s;">
+          <div class="stat-icon purple">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-number" id="newSchemes">0</div>
+            <div class="stat-label">New Schemes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WhatsApp Banner -->
+      <div class="whatsapp-banner">
+        <i class="fab fa-whatsapp whatsapp-icon"></i>
+        <div class="whatsapp-content">
+          <div class="whatsapp-title">WhatsApp Updates Enabled</div>
+          <div class="whatsapp-text">You'll receive all scheme updates and status changes on WhatsApp</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <a href="add-family-member.html" class="action-btn">
+        <i class="fas fa-user-plus"></i>
+        Add Family Member
+      </a>
+      <a href="#" class="action-btn">
+        <i class="fas fa-edit"></i>
+        Update Eligibility
+      </a>
+      <a href="all-schemes-explorer.html" class="action-btn">
+        <i class="fas fa-th-large"></i>
+        View All Schemes
+      </a>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+      <div class="filters-title">
+        <i class="fas fa-filter"></i>
+        Filter Schemes
+      </div>
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all">All Schemes</button>
+        <button class="filter-pill" data-filter="user">For You</button>
+        <button class="filter-pill" data-filter="family">For Family</button>
+        <button class="filter-pill" data-filter="new">New Schemes</button>
+        <button class="filter-pill" data-filter="applied">Applied</button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading your schemes...</div>
+    </div>
+
+    <!-- Schemes Container -->
+    <div id="schemesContainer" style="display: none;">
+      <!-- Category sections will be dynamically inserted here -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">No Schemes Found</div>
+      <div class="empty-text">Try adjusting your filters to see more schemes</div>
+      <a href="all-schemes-explorer.html" class="action-btn">
+        <i class="fas fa-search"></i>
+        Browse All Schemes
+      </a>
+    </div>
+  </div>
+
+  <!-- Scheme Details Modal -->
+  <div id="schemeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-scheme-name" id="modalSchemeName">Scheme Name</div>
+        <div class="modal-scheme-category" id="modalSchemeCategory">Category</div>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamic content will be inserted here -->
+      </div>
+
+      <div class="modal-footer" id="modalFooter">
+        <!-- Dynamic footer will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // STATE MANAGEMENT
+    // ============================================
+    let allSchemes = [];
+    let filteredSchemes = [];
+    let currentFilter = 'all';
+    let selectedScheme = null;
+    let familyMembers = [];
+    let appliedSchemes = {}; // Map of scheme ID -> application status
+    let userData = null;
+
+    // ============================================
+    // DOM ELEMENTS
+    // ============================================
+    const loadingState = document.getElementById('loadingState');
+    const schemesContainer = document.getElementById('schemesContainer');
+    const emptyState = document.getElementById('emptyState');
+    const schemeModal = document.getElementById('schemeModal');
+    const filterPills = document.querySelectorAll('.filter-pill');
+
+    // Stats elements
+    const totalSchemesEl = document.getElementById('totalSchemes');
+    const familyMembersEl = document.getElementById('familyMembers');
+    const approvedSchemesEl = document.getElementById('approvedSchemes');
+    const newSchemesEl = document.getElementById('newSchemes');
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    async function init() {
+      try {
+        // Get user data from storage
+        userData = Storage.getUserData();
+        if (!userData) {
+          UI.toast.info('Please set up your profile first');
+          window.location.href = 'index.html';
+          return;
+        }
+
+        // Update welcome message
+        const welcomeText = document.querySelector('.welcome-text');
+        if (welcomeText) welcomeText.textContent = `Welcome, ${userData.name}!`;
+
+        // Show loading
+        loadingState.style.display = 'block';
+        schemesContainer.style.display = 'none';
+
+        // 1. Fetch matched schemes
+        const schemesResult = await API.schemes.getMatched(userData);
+        if (schemesResult.success) {
+          allSchemes = schemesResult.data.map(transformScheme);
+          filteredSchemes = [...allSchemes];
+        }
+
+        // 2. Fetch family members
+        const familyResult = await API.family.getMembers(userData.mobile);
+        if (familyResult.success) {
+          familyMembers = familyResult.data;
+        }
+
+        // 3. Fetch user applications
+        const appsResult = await API.applications.getUserApplications(userData.mobile);
+        if (appsResult.success) {
+          appsResult.data.forEach(app => {
+            // Mapping by name as fallback if ID is not consistent
+            const scheme = allSchemes.find(s => s.name === app.scheme_name);
+            if (scheme) {
+              appliedSchemes[scheme.id] = {
+                status: app.status.toLowerCase(),
+                appliedDate: app.applied_at
+              };
+            }
+          });
+        }
+
+        // Update UI
+        updateStats();
+        renderSchemes();
+        setupEventListeners();
+
+        loadingState.style.display = 'none';
+        schemesContainer.style.display = 'block';
+
+      } catch (error) {
+        Utils.error('Dashboard initialization failed:', error);
+        UI.toast.error('Failed to load dashboard data');
+        loadingState.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <h3>Oops! Something went wrong</h3>
+                    <p>${error.message}</p>
+                    <button onclick="location.reload()" class="action-btn" style="margin: 1rem auto;">Retry</button>
+                </div>
+            `;
+      }
+    }
+
+    // Helper to transform backend scheme to frontend dashboard model
+    function transformScheme(scheme) {
+      return {
+        id: scheme.id,
+        name: scheme.name,
+        category: scheme.category,
+        icon: scheme.image_url.length <= 4 ? scheme.image_url : getCategoryEmoji(scheme.category),
+        eligibleFor: scheme.special_category ? 'family' : 'user',
+        eligibilityReason: scheme.special_category ? `For ${scheme.special_category}` : "Matches your profile",
+        benefit: scheme.benefit_amount || "Financial Support",
+        benefitAmount: typeof scheme.benefit_amount === 'number' ? scheme.benefit_amount : 0,
+        benefitType: "support",
+        isNew: scheme.is_default || false,
+        familyMemberEligible: null
+      };
+    }
+
+    function getCategoryEmoji(category) {
+      const icons = {
+        'Housing': '🏠',
+        'Financial': '💰',
+        'Pension': '👴',
+        'Education': '📚',
+        'Agriculture': '🌾',
+        'Employment': '💼',
+        'Health': '🏥',
+        'Healthcare': '🏥'
+      };
+      return icons[category] || '📋';
+    }
+
+
+    // ============================================
+    // UPDATE STATISTICS
+    // ============================================
+    function updateStats() {
+      totalSchemesEl.textContent = allSchemes.length;
+      familyMembersEl.textContent = familyMembers.length;
+
+      const approved = Object.values(appliedSchemes).filter(s => s.status === 'approved').length;
+      approvedSchemesEl.textContent = approved;
+
+      const newSchemes = allSchemes.filter(s => s.isNew).length;
+      newSchemesEl.textContent = newSchemes;
+    }
+
+    // ============================================
+    // EVENT LISTENERS SETUP
+    // ============================================
+    function setupEventListeners() {
+      // Filter pills
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentFilter = pill.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      // Modal close on outside click
+      schemeModal.addEventListener('click', (e) => {
+        if (e.target === schemeModal) {
+          closeModal();
+        }
+      });
+    }
+
+    // ============================================
+    // FILTER SCHEMES
+    // ============================================
+    function applyFilter() {
+      if (currentFilter === 'all') {
+        filteredSchemes = [...allSchemes];
+      } else if (currentFilter === 'user') {
+        filteredSchemes = allSchemes.filter(s => s.eligibleFor === 'user' || s.eligibleFor === 'both');
+      } else if (currentFilter === 'family') {
+        filteredSchemes = allSchemes.filter(s => s.eligibleFor === 'family' || s.eligibleFor === 'both');
+      } else if (currentFilter === 'new') {
+        filteredSchemes = allSchemes.filter(s => s.isNew);
+      } else if (currentFilter === 'applied') {
+        filteredSchemes = allSchemes.filter(s => appliedSchemes[s.id]);
+      }
+
+      renderSchemes();
+    }
+
+    // ============================================
+    // RENDER SCHEMES BY CATEGORY
+    // ============================================
+    function renderSchemes() {
+      schemesContainer.innerHTML = '';
+
+      if (filteredSchemes.length === 0) {
+        schemesContainer.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      schemesContainer.style.display = 'block';
+      emptyState.style.display = 'none';
+
+      // Group schemes by category
+      const schemesByCategory = {};
+      filteredSchemes.forEach(scheme => {
+        if (!schemesByCategory[scheme.category]) {
+          schemesByCategory[scheme.category] = [];
+        }
+        schemesByCategory[scheme.category].push(scheme);
+      });
+
+      // Render each category
+      let animationDelay = 0;
+      Object.keys(schemesByCategory).forEach(category => {
+        const categorySection = createCategorySection(category, schemesByCategory[category], animationDelay);
+        schemesContainer.appendChild(categorySection);
+        animationDelay += 0.1;
+      });
+    }
+
+    // ============================================
+    // CREATE CATEGORY SECTION
+    // ============================================
+    function createCategorySection(categoryName, schemes, delay) {
+      const section = document.createElement('div');
+      section.className = 'category-section';
+      section.style.animationDelay = `${delay}s`;
+
+      const categoryIcons = {
+        'Housing': '🏠',
+        'Financial': '💰',
+        'Pension': '👴',
+        'Education': '📚',
+        'Agriculture': '🌾',
+        'Employment': '💼',
+        'Healthcare': '🏥'
+      };
+
+      section.innerHTML = `
+                <div class="category-header">
+                    <div class="category-icon">${categoryIcons[categoryName] || '📋'}</div>
+                    <div class="category-title">${categoryName}</div>
+                    <div class="category-count">${schemes.length} Schemes</div>
+                </div>
+                <div class="schemes-scroll">
+                    ${schemes.map(scheme => createSchemeCard(scheme)).join('')}
+                </div>
+            `;
+
+      return section;
+    }
+
+    // ============================================
+    // CREATE SCHEME CARD
+    // ============================================
+    function createSchemeCard(scheme) {
+      const applicationStatus = appliedSchemes[scheme.id];
+      const isApplied = !!applicationStatus;
+
+      // Determine eligibility badge
+      let eligibilityBadge = '';
+      if (scheme.eligibleFor === 'user') {
+        eligibilityBadge = '<div class="badge badge-user"><i class="fas fa-user"></i> For You</div>';
+      } else if (scheme.eligibleFor === 'family') {
+        eligibilityBadge = '<div class="badge badge-family"><i class="fas fa-users"></i> For Family</div>';
+      } else if (scheme.eligibleFor === 'both') {
+        eligibilityBadge = '<div class="badge badge-both"><i class="fas fa-user-friends"></i> Both</div>';
+      }
+
+      // Status badge if applied
+      let statusBadge = '';
+      if (isApplied) {
+        const statusClasses = {
+          'submitted': 'badge-submitted',
+          'review': 'badge-review',
+          'approved': 'badge-approved',
+          'rejected': 'badge-rejected'
+        };
+        const statusText = {
+          'submitted': 'Submitted',
+          'review': 'Under Review',
+          'approved': 'Approved',
+          'rejected': 'Rejected'
+        };
+        statusBadge = `<div class="badge badge-status ${statusClasses[applicationStatus.status]}">${statusText[applicationStatus.status]}</div>`;
+      }
+
+      // New badge
+      const newBadge = scheme.isNew ? '<div class="badge badge-new"><i class="fas fa-star"></i> New</div>' : '';
+
+      // Action buttons
+      let actionButtons = '';
+      if (isApplied) {
+        if (applicationStatus.status === 'rejected') {
+          actionButtons = `
+                        <button class="btn-apply" onclick="proceedToApply(${scheme.id})">
+                            <i class="fas fa-redo"></i> Reapply
+                        </button>
+                        <button class="btn-track" onclick="trackApplication(${scheme.id})">
+                            <i class="fas fa-chart-line"></i> Track
+                        </button>
+                    `;
+        } else {
+          actionButtons = `
+                        <button class="btn-track" onclick="trackApplication(${scheme.id})">
+                            <i class="fas fa-chart-line"></i> Track Status
+                        </button>
+                        <button class="btn-details" onclick="openSchemeModal(${scheme.id})">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    `;
+        }
+      } else {
+        actionButtons = `
+                    <button class="btn-apply" onclick="proceedToApply(${scheme.id})">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </button>
+                    <button class="btn-details" onclick="openSchemeModal(${scheme.id})">
+                        <i class="fas fa-info-circle"></i> Details
+                    </button>
+                `;
+      }
+
+      return `
+                <div class="scheme-card">
+                    <div class="card-badges">
+                        ${newBadge}
+                        ${eligibilityBadge}
+                        ${statusBadge}
+                    </div>
+                    
+                    <div class="scheme-image">${scheme.icon}</div>
+                    
+                    <div class="scheme-content">
+                        <div class="scheme-name">${scheme.name}</div>
+                        
+                        <div class="scheme-eligibility">
+                            <i class="fas fa-check-circle eligibility-icon"></i>
+                            <span class="eligibility-text">${scheme.eligibilityReason}</span>
+                        </div>
+                        
+                        ${scheme.benefitAmount > 0 ? `
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Benefit:</span>
+                                <span class="benefit-amount">${scheme.benefit}</span>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="scheme-actions">
+                            ${actionButtons}
+                        </div>
+                    </div>
+                </div>
+            `;
+    }
+
+    // ============================================
+    // OPEN SCHEME MODAL
+    // ============================================
+    function openSchemeModal(schemeId) {
+      const scheme = allSchemes.find(s => s.id === schemeId);
+      if (!scheme) return;
+
+      selectedScheme = scheme;
+      const applicationStatus = appliedSchemes[schemeId];
+
+      document.getElementById('modalSchemeName').textContent = scheme.name;
+      document.getElementById('modalSchemeCategory').textContent = scheme.category;
+
+      let modalBodyContent = `
+                <div class="modal-section">
+                    <div class="section-title">
+                        <i class="fas fa-check-circle"></i>
+                        Eligibility Summary
+                    </div>
+                    <ul class="eligibility-list">
+                        <li class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            <span class="eligibility-item-text">${scheme.eligibilityReason}</span>
+                        </li>
+                        ${scheme.familyMemberEligible ? `
+                            <li class="eligibility-item">
+                                <i class="fas fa-user"></i>
+                                <span class="eligibility-item-text">Eligible for: ${scheme.familyMemberEligible}</span>
+                            </li>
+                        ` : ''}
+                    </ul>
+                </div>
+            `;
+
+      // Show benefit or status information
+      if (applicationStatus) {
+        if (applicationStatus.status === 'approved') {
+          modalBodyContent += `
+                        <div class="modal-section">
+                            <div class="section-title">
+                                <i class="fas fa-gift"></i>
+                                Approved Benefits
+                            </div>
+                            <div class="benefit-box">
+                                <div class="benefit-amount-large">${scheme.benefit}</div>
+                                <div class="benefit-description">
+                                    This scheme has been approved! ${scheme.benefitType === 'monthly' ? 'You will receive monthly benefits.' : 'You will receive the benefit as per scheme guidelines.'}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+        } else if (applicationStatus.status === 'rejected') {
+          modalBodyContent += `
+                        <div class="modal-section">
+                            <div class="section-title">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Application Status
+                            </div>
+                            <div class="rejection-box">
+                                <div class="rejection-reason">${applicationStatus.rejectionReason}</div>
+                                <div class="helpful-message">
+                                    <strong>What you can do:</strong> Update your application with the required information and apply again.
+                                </div>
+                            </div>
+                        </div>
+                    `;
+        }
+      } else {
+        if (scheme.benefitAmount > 0) {
+          modalBodyContent += `
+                        <div class="modal-section">
+                            <div class="section-title">
+                                <i class="fas fa-gift"></i>
+                                Expected Benefit
+                            </div>
+                            <div class="benefit-box">
+                                <div class="benefit-amount-large">${scheme.benefit}</div>
+                                <div class="benefit-description">
+                                    ${scheme.benefitType === 'monthly' ? 'You will receive this amount every month after approval.' : 'You will receive this benefit as per scheme guidelines.'}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+        }
+      }
+
+      document.getElementById('modalBody').innerHTML = modalBodyContent;
+
+      // Footer buttons
+      let footerContent = '';
+      if (applicationStatus && applicationStatus.status !== 'rejected') {
+        footerContent = `
+                    <button class="btn-modal btn-modal-secondary" onclick="closeModal()">Close</button>
+                    <button class="btn-modal btn-modal-primary" onclick="trackApplication(${schemeId})">
+                        <i class="fas fa-chart-line"></i> Track Application
+                    </button>
+                `;
+      } else {
+        footerContent = `
+                    <button class="btn-modal btn-modal-secondary" onclick="closeModal()">Close</button>
+                    <button class="btn-modal btn-modal-primary" onclick="proceedToApply(${schemeId})">
+                        <i class="fas fa-paper-plane"></i> ${applicationStatus?.status === 'rejected' ? 'Reapply Now' : 'Apply Now'}
+                    </button>
+                `;
+      }
+
+      document.getElementById('modalFooter').innerHTML = footerContent;
+      schemeModal.classList.add('active');
+    }
+
+    // ============================================
+    // CLOSE MODAL
+    // ============================================
+    function closeModal() {
+      schemeModal.classList.remove('active');
+      selectedScheme = null;
+    }
+
+    // ============================================
+    // PROCEED TO APPLICATION
+    // ============================================
+    function proceedToApply(schemeId) {
+      // Store selected scheme in localStorage for application page
+      const scheme = allSchemes.find(s => s.id === schemeId);
+      localStorage.setItem('selectedScheme', JSON.stringify(scheme));
+
+      // In production, navigate to application page
+      alert(`Proceeding to apply for: ${scheme.name}\n\nIn production, this will navigate to the application form.`);
+      // window.location.href = '/apply.html?schemeId=' + schemeId;
+    }
+
+    // ============================================
+    // TRACK APPLICATION
+    // ============================================
+    function trackApplication(schemeId) {
+      // In production, navigate to tracker page with scheme filter
+      window.location.href = 'scheme-tracker.html?schemeId=' + schemeId;
+    }
+
+    // ============================================
+    // INITIALIZE APP
+    // ============================================
+    init();
+  </script>
+
+  <!-- Include modular JavaScript files -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/api.js"></script>
+  <link rel="stylesheet" href="css/components.css">
+</body>
+
+</html>

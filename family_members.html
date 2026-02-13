@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Family Member - Scheme Allocation Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Ocean Theme Colors */
+            --ocean-deep: #0A4D68;
+            --ocean-medium: #088395;
+            --ocean-light: #05BFDB;
+            --sky-blue: #00D9FF;
+            --wave-foam: #E8F6F8;
+            --cloud-white: #FFFFFF;
+            --sand-beige: #F5F5F0;
+
+            /* Accent Colors */
+            --success-green: #10B981;
+            --info-blue: #3B82F6;
+
+            /* Shadows & Effects */
+            --shadow-sm: 0 2px 8px rgba(10, 77, 104, 0.08);
+            --shadow-md: 0 4px 16px rgba(10, 77, 104, 0.12);
+            --shadow-lg: 0 8px 32px rgba(10, 77, 104, 0.16);
+
+            /* Typography */
+            --font-display: 'Poppins', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #E8F6F8 0%, #FFFFFF 50%, #E8F6F8 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--ocean-deep);
+            line-height: 1.6;
+        }
+
+        /* Decorative Ocean Wave Background */
+        body::before {
+            content: '';
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,10 600,50 T1200,50 L1200,120 L0,120 Z" fill="%2305BFDB" opacity="0.1"/><path d="M0,70 Q300,30 600,70 T1200,70 L1200,120 L0,120 Z" fill="%23088395" opacity="0.08"/></svg>') repeat-x bottom;
+            background-size: 1200px 120px;
+            pointer-events: none;
+            z-index: 0;
+            animation: wave 20s linear infinite;
+        }
+
+        @keyframes wave {
+            0% {
+                background-position-x: 0;
+            }
+
+            100% {
+                background-position-x: 1200px;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-medium) 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(5, 191, 219, 0.1) 100%);
+            border-left: 4px solid var(--info-blue);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .banner-title {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .banner-text {
+            color: var(--ocean-medium);
+            font-size: 0.938rem;
+            line-height: 1.6;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.6s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid var(--wave-foam);
+        }
+
+        .form-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-title {
+            font-family: var(--font-display);
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--ocean-deep);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .form-description {
+            color: var(--ocean-medium);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Question Group */
+        .question-group {
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease-out backwards;
+        }
+
+        .question-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--ocean-light) 0%, var(--sky-blue) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* Input Styles */
+        .input-field {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--wave-foam);
+            border-radius: 14px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ocean-deep);
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--ocean-light);
+            box-shadow: 0 0 0 4px rgba(5, 191, 219, 0.15);
+        }
+
+        .input-field::placeholder {
+            color: var(--ocean-medium);
+            opacity: 0.5;
+        }
+
+        /* Select Dropdown */
+        .select-field {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--wave-foam);
+            border-radius: 14px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ocean-deep);
+            background: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23088395" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 20px;
+            padding-right: 3rem;
+        }
+
+        .select-field:focus {
+            outline: none;
+            border-color: var(--ocean-light);
+            box-shadow: 0 0 0 4px rgba(5, 191, 219, 0.15);
+        }
+
+        /* Radio Button Group */
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border: 2px solid var(--wave-foam);
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--ocean-medium);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-height: 60px;
+        }
+
+        .radio-option input[type="radio"]:checked+.radio-label {
+            background: linear-gradient(135deg, var(--ocean-light) 0%, var(--sky-blue) 100%);
+            color: white;
+            border-color: var(--ocean-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .radio-label:hover {
+            border-color: var(--ocean-light);
+            transform: translateY(-2px);
+        }
+
+        /* Conditional Section */
+        .conditional-section {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(5, 191, 219, 0.05) 0%, rgba(0, 217, 255, 0.05) 100%);
+            border-radius: 16px;
+            border: 2px dashed var(--ocean-light);
+            animation: slideDown 0.4s ease-out;
+        }
+
+        .conditional-header {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ocean-medium);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .conditional-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .conditional-question:last-child {
+            margin-bottom: 0;
+        }
+
+        .conditional-label {
+            display: block;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            margin-bottom: 0.75rem;
+            font-size: 0.938rem;
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .checkbox-option {
+            position: relative;
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--wave-foam);
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--ocean-deep);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-label::before {
+            content: '';
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--ocean-light);
+            border-radius: 6px;
+            background: white;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-option input[type="checkbox"]:checked+.checkbox-label {
+            border-color: var(--ocean-light);
+            background: rgba(5, 191, 219, 0.05);
+        }
+
+        .checkbox-option input[type="checkbox"]:checked+.checkbox-label::before {
+            background: linear-gradient(135deg, var(--ocean-light), var(--sky-blue));
+            border-color: var(--ocean-light);
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 14px;
+        }
+
+        .checkbox-label:hover {
+            border-color: var(--ocean-light);
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 3px solid var(--wave-foam);
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1.125rem 2rem;
+            border: none;
+            border-radius: 14px;
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ocean-medium) 0%, var(--ocean-light) 100%);
+            color: white;
+            box-shadow: 0 4px 16px rgba(8, 131, 149, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 24px rgba(8, 131, 149, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--ocean-medium);
+            border: 2px solid var(--ocean-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--wave-foam);
+            transform: translateY(-2px);
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 77, 104, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--ocean-deep);
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-text {
+            color: var(--ocean-medium);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 1.125rem 2rem;
+            background: linear-gradient(135deg, var(--success-green) 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 1.125rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.75rem;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.25rem;
+            }
+
+            .container {
+                padding: 1.5rem 1rem 2rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
+
+            .form-description {
+                font-size: 0.875rem;
+            }
+
+            .question-label {
+                font-size: 1rem;
+            }
+
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-icon {
+                font-size: 2.5rem;
+            }
+
+            .question-number {
+                width: 28px;
+                height: 28px;
+                font-size: 0.75rem;
+            }
+
+            .input-field,
+            .select-field {
+                padding: 0.875rem 1rem;
+                font-size: 0.938rem;
+            }
+
+            .btn {
+                padding: 1rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">👥</div>
+                <div>
+                    <div class="header-title">Add Family Member</div>
+                    <div class="header-subtitle">Scheme Allocation Platform</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Info Banner -->
+        <div class="info-banner">
+            <div class="banner-title">
+                💡 Why Add Family Members?
+            </div>
+            <div class="banner-text">
+                Adding family members helps us find schemes that benefit your entire family. When you add a family
+                member, you'll discover new schemes they qualify for - all managed from one account!
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <div class="form-header">
+                <div class="form-icon">👨‍👩‍👧‍👦</div>
+                <h1 class="form-title">Family Member Details</h1>
+                <p class="form-description">Help us understand your family member so we can find the right schemes</p>
+            </div>
+
+            <form id="familyMemberForm">
+                <!-- Question 1: Full Name -->
+                <div class="question-group" style="animation-delay: 0.1s;">
+                    <label class="question-label">
+                        <span class="question-number">1</span>
+                        Full Name
+                    </label>
+                    <input type="text" class="input-field" id="fullName" placeholder="Enter full name">
+                </div>
+
+                <!-- Question 2: Relationship -->
+                <div class="question-group" style="animation-delay: 0.2s;">
+                    <label class="question-label">
+                        <span class="question-number">2</span>
+                        Relationship to You
+                    </label>
+                    <select class="select-field" id="relationship">
+                        <option value="">Select relationship</option>
+                        <option value="father">Father</option>
+                        <option value="mother">Mother</option>
+                        <option value="spouse">Spouse</option>
+                        <option value="son">Son</option>
+                        <option value="daughter">Daughter</option>
+                        <option value="brother">Brother</option>
+                        <option value="sister">Sister</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Question 3: Age Group -->
+                <div class="question-group" style="animation-delay: 0.3s;">
+                    <label class="question-label">
+                        <span class="question-number">3</span>
+                        Age Group
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="age1" name="ageGroup" value="below18">
+                            <label for="age1" class="radio-label">Below 18</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="age2" name="ageGroup" value="18-25">
+                            <label for="age2" class="radio-label">18-25</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="age3" name="ageGroup" value="26-40">
+                            <label for="age3" class="radio-label">26-40</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="age4" name="ageGroup" value="41-60">
+                            <label for="age4" class="radio-label">41-60</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="age5" name="ageGroup" value="above60">
+                            <label for="age5" class="radio-label">Above 60</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4: Gender -->
+                <div class="question-group" style="animation-delay: 0.4s;">
+                    <label class="question-label">
+                        <span class="question-number">4</span>
+                        Gender
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="male" name="gender" value="male">
+                            <label for="male" class="radio-label">Male</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="female" name="gender" value="female">
+                            <label for="female" class="radio-label">Female</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="other" name="gender" value="other">
+                            <label for="other" class="radio-label">Other</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5: Marital Status -->
+                <div class="question-group" style="animation-delay: 0.5s;">
+                    <label class="question-label">
+                        <span class="question-number">5</span>
+                        Marital Status
+                    </label>
+                    <select class="select-field" id="maritalStatus">
+                        <option value="">Select marital status</option>
+                        <option value="single">Single</option>
+                        <option value="married">Married</option>
+                        <option value="widowed">Widowed</option>
+                        <option value="divorced">Divorced</option>
+                    </select>
+                </div>
+
+                <!-- Question 6: Education Level -->
+                <div class="question-group" style="animation-delay: 0.6s;">
+                    <label class="question-label">
+                        <span class="question-number">6</span>
+                        Education Level
+                    </label>
+                    <select class="select-field" id="educationLevel">
+                        <option value="">Select education level</option>
+                        <option value="no-education">No formal education</option>
+                        <option value="primary">Primary (Class 1-5)</option>
+                        <option value="middle">Middle School (Class 6-8)</option>
+                        <option value="secondary">High School (Class 9-10)</option>
+                        <option value="higher-secondary">Higher Secondary (Class 11-12)</option>
+                        <option value="diploma">Diploma</option>
+                        <option value="graduate">Graduate</option>
+                        <option value="postgraduate">Postgraduate</option>
+                    </select>
+                </div>
+
+                <!-- Question 7: Work Status -->
+                <div class="question-group" style="animation-delay: 0.7s;">
+                    <label class="question-label">
+                        <span class="question-number">7</span>
+                        Work Status
+                    </label>
+                    <select class="select-field" id="workStatus">
+                        <option value="">Select work status</option>
+                        <option value="employed">Employed</option>
+                        <option value="self-employed">Self Employed</option>
+                        <option value="unemployed">Unemployed</option>
+                        <option value="student">Student</option>
+                        <option value="retired">Retired</option>
+                        <option value="homemaker">Homemaker</option>
+                    </select>
+                </div>
+
+                <!-- Conditional Section for Students -->
+                <div id="studentSection" style="display: none;">
+                    <div class="conditional-section">
+                        <div class="conditional-header">
+                            📚 Additional Student Information
+                        </div>
+
+                        <div class="conditional-question">
+                            <label class="conditional-label">Current Education Level</label>
+                            <select class="select-field" id="studentLevel">
+                                <option value="">Select education level</option>
+                                <option value="school">School Student</option>
+                                <option value="college">College Student</option>
+                                <option value="dropout">Dropout (Looking to Continue)</option>
+                            </select>
+                        </div>
+
+                        <div class="conditional-question">
+                            <label class="conditional-label">What type of support are you interested in?</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="support1" value="scholarship">
+                                    <label for="support1" class="checkbox-label">
+                                        Scholarship / Financial Aid
+                                    </label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="support2" value="coaching">
+                                    <label for="support2" class="checkbox-label">
+                                        Free Coaching / Tuition
+                                    </label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="support3" value="exam-fee">
+                                    <label for="support3" class="checkbox-label">
+                                        Exam Fee Support
+                                    </label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="support4" value="hostel">
+                                    <label for="support4" class="checkbox-label">
+                                        Hostel / Accommodation Support
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8: Special Category -->
+                <div class="question-group" style="animation-delay: 0.8s;">
+                    <label class="question-label">
+                        <span class="question-number">8</span>
+                        Special Category (if applicable)
+                    </label>
+                    <select class="select-field" id="specialCategory">
+                        <option value="none">None</option>
+                        <option value="divyang">Divyang (Person with Disability)</option>
+                        <option value="senior-citizen">Senior Citizen</option>
+                    </select>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="cancelForm()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Add Family Member
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h2 class="modal-title">Family Member Added!</h2>
+            <p class="modal-text" id="modalMessage">
+                Great! We've added your family member and are finding schemes they qualify for.
+            </p>
+            <button class="modal-btn" onclick="redirectToDashboard()">
+                View Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const workStatusSelect = document.getElementById('workStatus');
+        const studentSection = document.getElementById('studentSection');
+        const familyMemberForm = document.getElementById('familyMemberForm');
+        const successModal = document.getElementById('successModal');
+        const modalMessage = document.getElementById('modalMessage');
+
+        // Show/Hide Student Section based on Work Status
+        workStatusSelect.addEventListener('change', function () {
+            if (this.value === 'student') {
+                studentSection.style.display = 'block';
+                studentSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                studentSection.style.display = 'none';
+            }
+        });
+
+        // Form Submission
+        familyMemberForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Collect form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                relationship: document.getElementById('relationship').value,
+                ageGroup: document.querySelector('input[name="ageGroup"]:checked')?.value,
+                gender: document.querySelector('input[name="gender"]:checked')?.value,
+                maritalStatus: document.getElementById('maritalStatus').value,
+                educationLevel: document.getElementById('educationLevel').value,
+                workStatus: document.getElementById('workStatus').value,
+                specialCategory: document.getElementById('specialCategory').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // If student, collect additional data
+            if (formData.workStatus === 'student') {
+                formData.studentLevel = document.getElementById('studentLevel').value;
+
+                // Collect selected support types
+                const supportTypes = [];
+                document.querySelectorAll('#studentSection input[type="checkbox"]:checked').forEach(checkbox => {
+                    supportTypes.push(checkbox.value);
+                });
+                formData.supportTypes = supportTypes;
+            }
+
+            // Generate unique ID for family member
+            formData.id = 'FM_' + Date.now();
+
+            console.log('Family Member Data:', formData);
+
+            // In production, save to Firebase here
+            // saveToFirebase(formData);
+
+            // Simulate saving process
+            setTimeout(() => {
+                // Update modal message based on relationship
+                const relationshipText = formData.relationship ?
+                    `your ${formData.relationship}` : 'this family member';
+
+                modalMessage.textContent = `Great! We've added ${relationshipText} to your account. We're now finding all the schemes they qualify for.`;
+
+                // Show success modal
+                successModal.classList.add('active');
+            }, 500);
+        });
+
+        // Cancel Form
+        function cancelForm() {
+            if (confirm('Are you sure you want to cancel? All entered information will be lost.')) {
+                window.location.href = '/dashboard.html'; // Replace with actual dashboard URL
+            }
+        }
+
+        // Redirect to Dashboard
+        function redirectToDashboard() {
+            // In production, this would:
+            // 1. Recalculate eligibility for all family members
+            // 2. Tag schemes appropriately
+            // 3. Redirect to dashboard with success message
+
+            // For demo:
+            window.location.href = '/dashboard.html?newMember=true';
+        }
+
+        // Close modal on outside click
+        successModal.addEventListener('click', function (e) {
+            if (e.target === successModal) {
+                redirectToDashboard();
+            }
+        });
+    </script>
+</body>
+
+</html>

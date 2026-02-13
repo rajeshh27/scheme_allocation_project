@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eligibility Questions | Scheme Allocation Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    :root {
+      --sea-blue: #0077be;
+      --sky-blue: #e0f2fe;
+      --ocean-dark: #005a8d;
+      --white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, var(--sky-blue), #f0f9ff);
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 4px solid var(--sea-blue);
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--sea-blue);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 119, 190, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--ocean-dark);
+    }
+
+    p {
+      text-align: center;
+      color: var(--text-muted);
+      margin: 0.5rem 0 2rem;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .section h3 {
+      color: var(--sea-blue);
+      margin-bottom: 0.6rem;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-size: 1rem;
+      background: #fafafa;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      background: var(--sea-blue);
+      color: white;
+      border: none;
+      padding: 16px 50px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 119, 190, 0.3);
+    }
+
+    .btn:hover {
+      background: var(--ocean-dark);
+    }
+
+    @media(max-width:650px) {
+      .card {
+        padding: 1.5rem
+      }
+
+      .btn {
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🌊 Scheme Allocation Platform</div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h1>Eligibility Questions</h1>
+      <p>Shown based on your previous answers</p>
+
+      <div id="questions"></div>
+
+      <div class="footer">
+        <button class="btn" onclick="goNext()">Continue →</button>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Include modular JavaScript files -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/api.js"></script>
+
+  <script>
+    /* ---------------- LOAD PAGE 1 DATA ---------------- */
+    const userData = Storage.getUser();
+
+    if (!userData) {
+      UI.toast.error("Please complete registration first");
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 2000);
+    }
+
+    // Add progress indicator at the top
+    window.addEventListener('DOMContentLoaded', () => {
+      const card = document.querySelector('.card');
+      const progressHTML = UI.progress.create(['Register', 'Basic Details', 'Additional Info'], 3);
+      card.insertAdjacentHTML('afterbegin', progressHTML);
+    });
+
+    /* ---------------- RULE ENGINE ---------------- */
+    const RULES = [
+
+      // AGE BASED
+      { cond: d => d.ageGroup === "Below 18", title: "Child Welfare", opts: ["Education support", "Nutrition schemes"] },
+      { cond: d => d.ageGroup === "18–25", title: "Youth Support", opts: ["Scholarship", "Skill training", "Startup support"] },
+      { cond: d => d.ageGroup === "26–40", title: "Adult Welfare", opts: ["Employment", "Housing loan", "Health insurance"] },
+      { cond: d => d.ageGroup === "41–60", title: "Mid-age Support", opts: ["Insurance", "Livelihood assistance"] },
+      { cond: d => d.ageGroup === "Above 60", title: "Senior Citizen", opts: ["Pension", "Senior health schemes"] },
+
+      // GENDER
+      { cond: d => d.gender === "Female", title: "Women Welfare", opts: ["SHG schemes", "Maternity benefit", "Women entrepreneurship"] },
+      { cond: d => d.gender === "Transgender", title: "Transgender Support", opts: ["Social security", "Skill development"] },
+
+      // MARITAL
+      { cond: d => d.maritalStatus === "Married", title: "Family Welfare", opts: ["Housing schemes", "Child welfare"] },
+      { cond: d => d.maritalStatus === "Widowed", title: "Widow Support", opts: ["Widow pension", "Financial assistance"] },
+
+      // AREA
+      { cond: d => d.livingArea === "Rural", title: "Rural Development", opts: ["MNREGA", "Agriculture subsidy"] },
+      { cond: d => d.livingArea === "Urban", title: "Urban Welfare", opts: ["Urban housing", "Employment schemes"] },
+
+      // EDUCATION
+      { cond: d => d.education === "No formal education", title: "Adult Literacy", opts: ["Literacy programs"] },
+      { cond: d => ["10th / 12th", "Diploma"].includes(d.education), title: "Skill Upgrade", opts: ["Skill certification", "Training programs"] },
+      { cond: d => ["Undergraduate", "Postgraduate"].includes(d.education), title: "Higher Education", opts: ["Education loan", "Research grants"] },
+
+      // WORK STATUS
+      { cond: d => d.workStatus === "Student", title: "Student Support", opts: ["Scholarships", "Exam fee reimbursement"] },
+      { cond: d => d.workStatus === "Unemployed", title: "Unemployment Support", opts: ["Job guarantee", "Skill training"] },
+      { cond: d => d.workStatus === "Self-employed", title: "Business Support", opts: ["Startup loan", "Subsidy schemes"] },
+      { cond: d => d.workStatus === "Farmer", title: "Farmer Welfare", opts: ["Crop insurance", "Loan waiver"] },
+      { cond: d => d.workStatus === "Retired", title: "Retirement Support", opts: ["Pension", "Medical assistance"] },
+
+      // INCOME
+      { cond: d => d.familyIncome === "Below ₹1,00,000", title: "BPL Welfare", opts: ["Food subsidy", "Housing aid"] },
+
+      // SPECIAL CATEGORY
+      { cond: d => d.specialCategory?.includes("Physically"), title: "Disability Support", opts: ["Disability pension", "Assistive devices"] },
+      { cond: d => d.specialCategory?.includes("Minority"), title: "Minority Welfare", opts: ["Minority scholarship", "Skill schemes"] },
+      { cond: d => d.specialCategory?.includes("Ex-serviceman"), title: "Defence Welfare", opts: ["Ex-servicemen pension", "Housing benefits"] }
+    ];
+
+    /* ---------------- RENDER QUESTIONS ---------------- */
+    const container = document.getElementById("questions");
+
+    RULES.forEach(rule => {
+      if (rule.cond(userData)) {
+        const div = document.createElement("div");
+        div.className = "section";
+        div.innerHTML = `
+      <h3>${rule.title}</h3>
+      <label>Select applicable option</label>
+      <select>
+        <option value="">Select</option>
+        ${rule.opts.map(o => `<option>${o}</option>`).join("")}
+      </select>
+    `;
+        container.appendChild(div);
+      }
+    });
+
+    /* ---------------- NEXT PAGE ---------------- */
+    function goNext() {
+      // Show success toast
+      UI.toast.success('Eligibility assessment complete! Redirecting to dashboard...');
+
+      // Navigate to dashboard
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1500);
+    }
+
+    Utils.log('Eligibility page 2 loaded successfully');
+  </script>
+
+</body>
+
+</html>

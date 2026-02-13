@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eligible Schemes Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Wave Animation -->
+  <div class="wave-container">
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-brand">
+      <div class="logo-icon" style="width:40px;height:40px;margin:0;"><i class="fas fa-hand-holding-heart"
+          style="font-size:20px;"></i></div>
+      <span>SchemePlatform</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="scheme_tracker.html"><i class="fas fa-chart-line"></i> Scheme Tracker</a>
+      <a href="all_schemes.html"><i class="fas fa-list"></i> All Schemes</a>
+      <a href="family_members.html"><i class="fas fa-users"></i> Family Member</a>
+      <a href="#" onclick="logout()" style="color:var(--secondary);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="page-header">
+      <h1>Your Matched Schemes</h1>
+      <p>Based on your profile, you are eligible for the following benefits.</p>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loader" class="loader"></div>
+
+    <!-- Error/Info Message -->
+    <div id="message" style="text-align:center; display:none; margin-bottom: 2rem;"></div>
+
+    <!-- Scheme Grid -->
+    <div id="schemeGrid" class="scheme-grid"></div>
+
+    <!-- Scheme Details Modal -->
+    <div id="schemeModal" class="modal-overlay">
+      <div class="modal-content glass-card">
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+        <div id="modalBody">
+          <!-- Content injected via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check Auth
+    const userData = JSON.parse(localStorage.getItem("scheme_user_data"));
+    if (!userData) {
+      window.location.href = "index.html";
+    }
+
+    const API_URL = "http://127.0.0.1:8000/api/schemes/matched";
+    const grid = document.getElementById("schemeGrid");
+    const loader = document.getElementById("loader");
+    const message = document.getElementById("message");
+
+    let allSchemes = []; // Store fetched schemes globally
+
+    async function fetchSchemes() {
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(userData)
+        });
+
+        if (!response.ok) {
+          const errText = await response.text();
+          throw new Error(`Server Error: ${response.status} ${response.statusText} - ${errText}`);
+        }
+
+        allSchemes = await response.json(); // Store for modal access
+        renderSchemes(allSchemes);
+
+      } catch (error) {
+        console.error("Error:", error);
+        message.style.display = "block";
+        message.innerHTML = `<div style="color:white; background:rgba(255,0,0,0.6); padding:1rem; border-radius:10px;">
+                <strong>Error Details:</strong> ${error.message}<br>
+                <small>Check console for more info.</small>
+            </div>`;
+      } finally {
+        loader.style.display = "none";
+      }
+    }
+
+    function renderSchemes(schemes) {
+      grid.innerHTML = "";
+      grid.className = "";
+
+      if (schemes.length === 0) {
+        message.style.display = "block";
+        message.innerText = "No specific schemes matched your profile. Try updating your details.";
+        return;
+      }
+
+      // Group schemes by category
+      const categories = {};
+      schemes.forEach(scheme => {
+        if (!categories[scheme.category]) {
+          categories[scheme.category] = [];
+        }
+        categories[scheme.category].push(scheme);
+      });
+
+      // Define priority order for display
+      const priority = ["Scholarship", "Higher Study", "Education", "Employment", "Housing"];
+      const sortedCategories = Object.keys(categories).sort((a, b) => {
+        const indexA = priority.indexOf(a);
+        const indexB = priority.indexOf(b);
+        if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+        if (indexA !== -1) return -1;
+        if (indexB !== -1) return 1;
+        return a.localeCompare(b);
+      });
+
+      sortedCategories.forEach(category => {
+        const section = document.createElement("div");
+        section.className = "scheme-section";
+
+        const title = document.createElement("h2");
+        title.className = "section-title";
+        title.innerText = `${category} Schemes`;
+        section.appendChild(title);
+
+        const row = document.createElement("div");
+        row.className = "scheme-row";
+
+        categories[category].forEach(scheme => {
+          // Find original index in allSchemes for the onclick handler
+          const originalIndex = allSchemes.findIndex(s => s.name === scheme.name);
+          const card = createSchemeCard(scheme, originalIndex);
+          row.appendChild(card);
+        });
+
+        section.appendChild(row);
+        grid.appendChild(section);
+      });
+    }
+
+    function createSchemeCard(scheme, index) {
+      const card = document.createElement("div");
+      card.className = "scheme-card";
+      card.onclick = () => openModal(index); // Add click handler
+      card.style.cursor = "pointer";
+
+      // Format Date
+      const expiry = new Date(scheme.expiry_date).toLocaleDateString();
+
+      card.innerHTML = `
+              <img src="${scheme.image_url}" class="card-image" alt="${scheme.name}">
+              <div class="card-content">
+                  <span class="card-tag">${scheme.category}</span>
+                  <h3 class="card-title">${scheme.name}</h3>
+                  
+                  <div class="card-info">
+                      <i class="fas fa-calendar-alt"></i> Valid till: ${expiry}
+                  </div>
+                  
+                  <div class="card-info">
+                      <i class="fas fa-check-circle"></i> ${scheme.min_age ? `Age: ${scheme.min_age}+` : 'All Ages'}
+                  </div>
+
+                  <div class="card-footer">
+                      <button class="btn-primary">View Details</button>
+                  </div>
+              </div>
+          `;
+      return card;
+    }
+
+    // Modal Functions
+    const modal = document.getElementById('schemeModal');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(index) {
+      const scheme = allSchemes[index];
+      const expiry = new Date(scheme.expiry_date).toLocaleDateString();
+
+      // Pre-fill data if available
+      const name = userData.fullName || "";
+      const email = userData.email || "";
+      const mobile = userData.mobile || "";
+      const address = userData.livingArea ? (userData.livingArea + ", " + (userData.state || "")) : "";
+
+      modalBody.innerHTML = `
+            <div class="modal-header">
+                <img src="${scheme.image_url}" alt="${scheme.name}">
+            </div>
+            <div class="modal-body">
+                <span class="modal-category">${scheme.category}</span>
+                <h2 class="modal-title">${scheme.name}</h2>
+                <p class="modal-description">This scheme is designed to provide support for ${scheme.category.toLowerCase()}. It aims to empower beneficiaries by offering financial aid and resources. Review the eligibility criteria below to verify your qualification.</p>
+                
+                <div class="modal-info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Eligibility Age</span>
+                        <span class="info-value">${scheme.min_age} - ${scheme.max_age} Years</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Income Limit</span>
+                        <span class="info-value">${scheme.income_group}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Valid Until</span>
+                        <span class="info-value">${expiry}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Gender</span>
+                        <span class="info-value">${scheme.gender}</span>
+                    </div>
+                </div>
+
+                <div class="application-section">
+                    <h3 class="application-title">Ready to Apply?</h3>
+                     <p style="margin-bottom: 20px; color: var(--text-muted); font-size: 0.9rem;">
+                        Click below to proceed to the official application page for this scheme.
+                    </p>
+                    
+                    <div style="text-align: center;">
+                         <button onclick="goToApplication(${index})" class="apply-btn-large">
+                            <i class="fas fa-external-link-alt"></i> Proceed to Apply
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+      modal.style.display = "flex";
+      setTimeout(() => modal.classList.add('active'), 10);
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+
+    function goToApplication(index) {
+      const scheme = allSchemes[index];
+      localStorage.setItem("selected_scheme", JSON.stringify(scheme));
+      window.location.href = "application_page.html";
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      setTimeout(() => {
+        modal.style.display = "none";
+        document.body.style.overflow = 'auto';
+      }, 300);
+    }
+
+    // Close modal on outside click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function logout() {
+      localStorage.removeItem("scheme_user_data");
+      window.location.href = "index.html";
+    }
+
+    // Initial Load
+    fetchSchemes();
+
+  </script>
+</body>
+
+</html>
